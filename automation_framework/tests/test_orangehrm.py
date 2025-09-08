@@ -9,9 +9,5 @@ def test_orangehrm_login(page: Page):
     page.locator("xpath=//input[@name='username']").fill("Admin")
     page.locator("xpath=//input[@name='password']").fill("admin123")
     page.locator("xpath=//button[@type='submit']").click()
-    # expect(page.title()).to_contain("Playwright")
-    # page.fill("input[name='q']", "Playwright")
-    # page.press("input[name='q']", "Enter")
-    page.wait_for_selector("xpath=//button[contains(@class, 'orangehrm-upgrade-button')]")
-    # assert "OrangeHRM" in page.title()
+    page.wait_for_selector("xpath=//button[contains(@class, 'orangehrm-upgrade-button')]").is_visible
     assert page.locator("xpath=//button[contains(@class, 'orangehrm-upgrade-button')]").is_visible()
