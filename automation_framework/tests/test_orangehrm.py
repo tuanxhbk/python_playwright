@@ -1,13 +1,13 @@
 from playwright.sync_api import Page, expect
+from pages.login_page import LoginPage
 
 def test_orangehrm_title(page: Page):
-    page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login")
-    assert page.title() == "OrangeHRM"
+    login = LoginPage(page)
+    login.goto()
+    expect(page).to_have_title("OrangeHRM")
 
 def test_orangehrm_login(page: Page):
-    page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login")
-    page.locator("xpath=//input[@name='username']").fill("Admin")
-    page.locator("xpath=//input[@name='password']").fill("admin123")
-    page.locator("xpath=//button[@type='submit']").click()
-    page.wait_for_selector("xpath=//button[contains(@class, 'orangehrm-upgrade-button')]").is_visible
-    assert page.locator("xpath=//button[contains(@class, 'orangehrm-upgrade-button')]").is_visible()
+    login = LoginPage(page)
+    login.goto()
+    login.login("Admin", "admin123")
+    expect(page.locator("xpath=//button[contains(@class, 'orangehrm-upgrade-button')]")).to_be_visible()
